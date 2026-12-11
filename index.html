@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#11100f">
+  <meta name="description" content="ARA — fashion design and photography. Thoughtful style, expressive portraits and visual stories.">
+  <title>ARA — Fashion Design & Photography</title>
+  <link rel="preconnect" href="https://images.unsplash.com">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{--ink:#11100f;--paper:#f4f0e9;--muted:#bcb5aa;--accent:#d5ad83;--line:rgba(255,255,255,.17)}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--ink);color:var(--paper);font-family:"DM Sans",sans-serif}a{color:inherit;text-decoration:none}button{font:inherit}
+    .topbar{position:absolute;z-index:5;top:0;left:0;width:100%;display:flex;justify-content:space-between;align-items:center;padding:25px 6vw;border-bottom:1px solid var(--line)}
+    .brand{font-size:1.25rem;letter-spacing:.34em;font-weight:700}.brand span{color:var(--accent)}nav{display:flex;gap:30px;font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;color:#eee9e1}nav a:hover{color:var(--accent)}
+    .hero{min-height:100svh;position:relative;display:flex;align-items:flex-end;overflow:hidden;background:#24201c}
+    .hero:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,9,8,.82),rgba(10,9,8,.18) 75%),linear-gradient(0deg,rgba(10,9,8,.6),transparent 65%),url("https://images.unsplash.com/photo-1539109136881-3be0616acf4b?auto=format&fit=crop&w=1600&q=72") center 38%/cover;transform:scale(1.01)}
+    .hero video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1s ease}
+    .hero.video-ready video{opacity:.65}.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(9,8,7,.72),rgba(9,8,7,.08) 85%),linear-gradient(0deg,rgba(9,8,7,.62),transparent 70%);pointer-events:none}
+    .hero-content{position:relative;z-index:2;padding:150px 9vw 11vh;max-width:850px}
+    .eyebrow{font-size:.7rem;letter-spacing:.28em;text-transform:uppercase;color:var(--accent);margin:0 0 24px}
+    h1,h2,h3{font-family:"Playfair Display",serif;font-weight:500}h1{font-size:clamp(4rem,10vw,9.4rem);line-height:.88;letter-spacing:-.055em;margin:0 0 28px}h1 em{font-weight:500;color:var(--accent)}.hero-copy{max-width:470px;color:#e3ddd5;line-height:1.8;font-size:.95rem}
+    .actions{display:flex;gap:13px;flex-wrap:wrap;margin-top:32px}.btn{display:inline-flex;align-items:center;justify-content:center;min-height:49px;padding:0 23px;border:1px solid rgba(255,255,255,.55);font-size:.72rem;letter-spacing:.13em;text-transform:uppercase;transition:.2s}.btn.primary{background:var(--paper);color:var(--ink);border-color:var(--paper)}.btn:hover{background:var(--accent);color:var(--ink);border-color:var(--accent)}
+    .scroll-note{position:absolute;z-index:2;right:6vw;bottom:55px;writing-mode:vertical-rl;font-size:.62rem;letter-spacing:.22em;text-transform:uppercase;color:#e4d8c9}
+    section{padding:110px 9vw}.section-head{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:48px}.section-head h2{font-size:clamp(2.6rem,5vw,5rem);line-height:1;margin:0;max-width:620px}.section-head p{max-width:310px;color:#aaa197;line-height:1.8;font-size:.88rem;margin:0}
+    .intro{background:var(--paper);color:var(--ink);display:grid;grid-template-columns:1fr 1fr;gap:9vw;align-items:center}.intro h2{font-size:clamp(2.7rem,5vw,5.2rem);line-height:1.04;margin:0}.intro p{color:#625c55;line-height:1.9;font-size:.94rem}.intro .eyebrow{color:#96734f}
+    .services{background:#171513}.service-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--line);border:1px solid var(--line)}.service{background:#171513;padding:36px;min-height:220px}.service small{color:var(--accent);letter-spacing:.2em}.service h3{font-size:2rem;margin:28px 0 12px}.service p{color:#aaa197;line-height:1.8;max-width:400px;font-size:.88rem}
+    .work{background:#f4f0e9;color:var(--ink)}.work .section-head p{color:#655e56}.gallery{display:grid;grid-template-columns:1.1fr .9fr 1fr;gap:16px;align-items:start}.shot{margin:0;overflow:hidden;background:#ddd}.shot:nth-child(2){margin-top:70px}.shot:nth-child(3){margin-top:25px}.shot img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover;transition:transform .7s}.shot:hover img{transform:scale(1.035)}.shot figcaption{padding:14px 2px 0;font-size:.7rem;letter-spacing:.15em;text-transform:uppercase;color:#655e56}
+    .contact{background:#171513;text-align:center}.contact h2{font-size:clamp(3rem,7vw,7rem);line-height:.98;margin:0 auto 22px;max-width:850px}.contact>p:not(.eyebrow){color:#aaa197;line-height:1.8}.contact-actions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin:32px 0}.phones{display:flex;justify-content:center;gap:28px;flex-wrap:wrap;color:#e7d6c4;font-size:.9rem}
+    footer{padding:25px 6vw;display:flex;justify-content:space-between;gap:20px;border-top:1px solid var(--line);color:#8f877d;font-size:.72rem;letter-spacing:.08em}
+    @media(max-width:700px){.topbar{padding:20px 6vw}.topbar nav{gap:13px;font-size:.61rem}.topbar nav a:nth-child(2){display:none}.brand{font-size:1.05rem}.hero{min-height:88svh}.hero-content{padding:130px 7vw 12vh}.hero:before{background-position:58% center}h1{font-size:clamp(4rem,17vw,6.2rem)}.scroll-note{display:none}section{padding:76px 7vw}.section-head{display:block}.section-head p{margin-top:20px}.intro{grid-template-columns:1fr;gap:20px}.service-grid{grid-template-columns:1fr}.service{min-height:0;padding:28px}.gallery{grid-template-columns:1fr 1fr;gap:12px}.shot:nth-child(2),.shot:nth-child(3){margin-top:0}.shot:first-child{grid-column:span 2}.shot:first-child img{aspect-ratio:16/10}.phones{flex-direction:column;gap:12px}footer{flex-direction:column;text-align:center}}
+    @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#home" aria-label="ARA home">AR<span>A</span></a>
+    <nav aria-label="Main navigation"><a href="#story">The story</a><a href="#services">What we do</a><a href="#work">Our world</a><a href="#contact">Contact</a></nav>
+  </header>
+  <main>
+    <section class="hero" id="home" aria-label="ARA fashion and photography">
+      <video id="heroVideo" muted playsinline loop preload="none" poster="https://images.unsplash.com/photo-1539109136881-3be0616acf4b?auto=format&fit=crop&w=1200&q=65" aria-hidden="true">
+        <source data-src="https://videos.pexels.com/video-files/9511838/9511838-hd_1920_1080_25fps.mp4" type="video/mp4">
+      </video>
+      <div class="hero-content">
+        <p class="eyebrow">Fashion design · Photography · Creative expression</p>
+        <h1>Style is<br><em>your story.</em></h1>
+        <p class="hero-copy">A thoughtful blend of fashion and imagery. ARA creates looks worth remembering and photographs that make every moment feel like a statement.</p>
+        <div class="actions"><a class="btn primary" href="#contact">Book a session</a><a class="btn" href="#work">Explore ARA</a></div>
+      </div>
+      <span class="scroll-note">Scroll to discover</span>
+    </section>
+    <section class="intro" id="story">
+      <div><p class="eyebrow">The ARA point of view</p><h2>Made to be seen.<br>Created to be remembered.</h2></div>
+      <div><p>Personal style is more than what you wear. It is the confidence, detail and feeling behind every look. ARA brings fashion design and photography together to tell that story with intention.</p><p>From a considered outfit to a carefully framed portrait, every detail has a place.</p><a class="btn" style="border-color:#8b7865" href="#contact">Let's create together</a></div>
+    </section>
+    <section class="services" id="services">
+      <div class="section-head"><div><p class="eyebrow">What we do</p><h2>Creative work.<br>Personal touch.</h2></div><p>Whether you are shaping a new look or preserving a special moment, start with an idea and let's bring it to life.</p></div>
+      <div class="service-grid">
+        <article class="service"><small>01 / FASHION</small><h3>Fashion Design</h3><p>Style direction and fashion design with an eye for silhouette, detail and individual expression.</p></article>
+        <article class="service"><small>02 / PHOTOGRAPHY</small><h3>Photography</h3><p>Portraits, fashion imagery and visual storytelling designed to capture your best side.</p></article>
+        <article class="service"><small>03 / CREATIVE</small><h3>Editorial Looks</h3><p>Distinctive visual concepts that bring clothing, personality and atmosphere together.</p></article>
+        <article class="service"><small>04 / BOOKINGS</small><h3>Personal Sessions</h3><p>Get in touch to discuss your idea, preferred date and the kind of experience you have in mind.</p></article>
+      </div>
+    </section>
+    <section class="work" id="work">
+      <div class="section-head"><div><p class="eyebrow">A glimpse into our world</p><h2>Frames of style.</h2></div><p>A visual moodboard for the ARA spirit. Replace these sample photographs with original ARA designs and client-approved shoots.</p></div>
+      <div class="gallery">
+        <figure class="shot"><img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=900&q=72" alt="Fashion model in a contemporary outfit"><figcaption>Form & movement</figcaption></figure>
+        <figure class="shot"><img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=700&q=72" alt="Editorial portrait photography"><figcaption>Portrait stories</figcaption></figure>
+        <figure class="shot"><img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=700&q=72" alt="Fashion styling and clothing"><figcaption>Everyday expression</figcaption></figure>
+      </div>
+    </section>
+    <section class="contact" id="contact">
+      <p class="eyebrow">Your idea starts here</p><h2>Let's make<br><em style="color:var(--accent)">something beautiful.</em></h2>
+      <p>For fashion design enquiries, photography sessions and bookings, reach ARA directly.</p>
+      <div class="contact-actions"><a class="btn primary" href="https://wa.me/2348152454481" target="_blank" rel="noopener">WhatsApp ARA</a><a class="btn" href="https://wa.me/2348022775827" target="_blank" rel="noopener">Message alternate line</a></div>
+      <div class="phones"><a href="tel:+2348152454481">0815 245 4481</a><a href="tel:+2348022775827">0802 277 5827</a></div>
+    </section>
+  </main>
+  <footer><span>© <span id="year"></span> ARA — Fashion Design & Photography</span><span>Made for self-expression.</span></footer>
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+    // Only fetch the background video when the browser says the connection is suitable.
+    // On data saver / slow connections, the compressed poster remains the hero background.
+    const video = document.getElementById("heroVideo");
+    const hero = document.querySelector(".hero");
+    const connection = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const saveData = connection && connection.saveData;
+    const slowNetwork = connection && /(^|-)2g$/.test(connection.effectiveType || "");
+    if (!reducedMotion && !saveData && !slowNetwork && "IntersectionObserver" in window) {
+      const observer = new IntersectionObserver(entries => {
+        if (!entries.some(entry => entry.isIntersecting)) return;
+        observer.disconnect();
+        const source = video.querySelector("source");
+        source.src = source.dataset.src;
+        video.load();
+        video.play().then(() => hero.classList.add("video-ready")).catch(() => {});
+      }, {rootMargin:"100px"});
+      observer.observe(hero);
+    }
+    document.addEventListener("visibilitychange", () => {
+      if (document.hidden) video.pause();
+      else if (video.currentSrc && !reducedMotion) video.play().catch(() => {});
+    });
+  </script>
+</body>
+</html>
